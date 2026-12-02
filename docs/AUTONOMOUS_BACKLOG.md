@@ -26,10 +26,10 @@ Execute using the 6-phase autonomous sprint rule:
   - *Acceptance Criteria*: Corridor fuel station nodes mapped, price delta calculation, 1-tap route waypoint injection.
   - *Test Matrix*: Nearest corridor station search algorithm tests, fuel cost saving delta assertions. (Passed 8 unit tests + 4 widget tests; 63 total tests passed cleanly).
 
-- [ ] **Sprint 5: Multi-Depot Fleet Load Balancing Calculator**
+- [x] **Sprint 5: Multi-Depot Fleet Load Balancing Calculator**
   - *User Story*: As an enterprise logistics director, I need an automated load-balancing calculator that redistributes idle trucks from oversaturated depots to high-demand terminals.
   - *Acceptance Criteria*: Vehicle availability vs pending waybill ratio per depot, automated deadhead mileage reduction recommendation.
-  - *Test Matrix*: Deadhead mileage optimization formulas, load-balancing allocation unit tests.
+  - *Test Matrix*: Deadhead mileage optimization formulas, load-balancing allocation unit tests. (Passed 12 unit tests + 4 widget tests; 79 total tests passed cleanly).
 
 - [ ] **Sprint 6: Hazardous Materials (HAZMAT) Freight Route Restrictions Engine**
   - *User Story*: As a safety compliance officer, I need HAZMAT freight routes to automatically bypass residential tunnels, water reservoirs, and congested urban cores.

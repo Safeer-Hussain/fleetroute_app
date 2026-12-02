@@ -11,6 +11,7 @@ import '../route_optimizer/route_optimizer_view.dart';
 import '../settings/settings_view.dart';
 import '../hos/driver_hos_view.dart';
 import '../cold_chain/cold_chain_audit_view.dart';
+import '../load_balancer/load_balancer_view.dart';
 
 class AdaptiveScaffold extends StatefulWidget {
   const AdaptiveScaffold({super.key});
@@ -78,10 +79,25 @@ class _AdaptiveScaffoldState extends State<AdaptiveScaffold> {
               fontWeight: FontWeight.w700,
               color: colorScheme.onSurface,
             ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
           ),
           actions: [
             IconButton(
+              icon: Icon(Icons.hub_outlined, size: isLandscape ? 18 : 20),
+              constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+              padding: const EdgeInsets.symmetric(horizontal: 6),
+              tooltip: 'Multi-Depot Fleet Load Balancer',
+              onPressed: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => const LoadBalancerView()),
+                );
+              },
+            ),
+            IconButton(
               icon: Icon(Icons.ac_unit, size: isLandscape ? 18 : 20),
+              constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+              padding: const EdgeInsets.symmetric(horizontal: 6),
               tooltip: 'Cold-Chain Excursion Audit Log',
               onPressed: () {
                 Navigator.of(context).push(
@@ -91,6 +107,8 @@ class _AdaptiveScaffoldState extends State<AdaptiveScaffold> {
             ),
             IconButton(
               icon: Icon(Icons.timer_outlined, size: isLandscape ? 18 : 20),
+              constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+              padding: const EdgeInsets.symmetric(horizontal: 6),
               tooltip: 'Driver HOS Fatigue & Rest Timer',
               onPressed: () {
                 Navigator.of(context).push(
@@ -100,6 +118,8 @@ class _AdaptiveScaffoldState extends State<AdaptiveScaffold> {
             ),
             IconButton(
               icon: Icon(Icons.settings, size: isLandscape ? 18 : 20),
+              constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+              padding: const EdgeInsets.symmetric(horizontal: 6),
               tooltip: 'Settings & Recruiter Drawer',
               onPressed: () {
                 Navigator.of(

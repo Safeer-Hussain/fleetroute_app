@@ -18,6 +18,7 @@ import 'presentation/theme/theme_cubit.dart';
 import 'presentation/toll/cubit/toll_estimator_cubit.dart';
 import 'presentation/cold_chain/cubit/cold_chain_cubit.dart';
 import 'presentation/fuel_finder/cubit/fuel_finder_cubit.dart';
+import 'presentation/load_balancer/cubit/load_balancer_cubit.dart';
 
 void main() {
   runZonedGuarded(
@@ -75,6 +76,9 @@ class FleetRouteApp extends StatelessWidget {
         ),
         BlocProvider<ColdChainCubit>(create: (_) => di.sl<ColdChainCubit>()),
         BlocProvider<FuelFinderCubit>(create: (_) => di.sl<FuelFinderCubit>()),
+        BlocProvider<LoadBalancerCubit>(
+          create: (_) => di.sl<LoadBalancerCubit>(),
+        ),
       ],
       child: BlocBuilder<ThemeCubit, ThemeMode>(
         builder: (context, themeMode) {

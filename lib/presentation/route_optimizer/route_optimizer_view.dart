@@ -10,6 +10,9 @@ import '../toll/toll_breakdown_sheet.dart';
 import '../fuel_finder/cubit/fuel_finder_cubit.dart';
 import '../fuel_finder/cubit/fuel_finder_state.dart';
 import '../fuel_finder/fuel_finder_sheet.dart';
+import '../load_balancer/cubit/load_balancer_cubit.dart';
+import '../load_balancer/cubit/load_balancer_state.dart';
+import '../load_balancer/load_balancer_view.dart';
 import 'bloc/route_optimizer_bloc.dart';
 import 'bloc/route_optimizer_event.dart';
 import 'bloc/route_optimizer_state.dart';
@@ -130,6 +133,11 @@ class _RouteOptimizerViewState extends State<RouteOptimizerView> {
                                 state,
                                 colorScheme,
                               ),
+                              const SizedBox(height: 12),
+                              _buildLoadBalancerSummaryCard(
+                                context,
+                                colorScheme,
+                              ),
                             ],
                           ],
                         ),
@@ -188,6 +196,8 @@ class _RouteOptimizerViewState extends State<RouteOptimizerView> {
                           state,
                           colorScheme,
                         ),
+                        const SizedBox(height: 12),
+                        _buildLoadBalancerSummaryCard(context, colorScheme),
                         const SizedBox(height: 16),
                       ],
                       _buildStopsSequencer(context, state, colorScheme),
@@ -742,6 +752,129 @@ class _RouteOptimizerViewState extends State<RouteOptimizerView> {
                       stops: state.stops,
                     );
                   },
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildLoadBalancerSummaryCard(
+    BuildContext context,
+    ColorScheme colorScheme,
+  ) {
+    return BlocBuilder<LoadBalancerCubit, LoadBalancerState>(
+      builder: (context, lbState) {
+        if (lbState.status == LoadBalancerStatus.initial) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (context.mounted) {
+              context.read<LoadBalancerCubit>().loadBalancingPlan();
+            }
+          });
+        }
+
+        final summary = lbState.summary;
+        final trucksToMove = summary?.totalTrucksRebalanced ?? 0;
+        final deadheadSaved = summary?.totalDeadheadReductionKm ?? 0.0;
+
+        return Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: colorScheme.surfaceContainer,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: colorScheme.outlineVariant),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.hub_outlined,
+                          color: colorScheme.primary,
+                          size: 16,
+                        ),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(
+                            'Multi-Depot Fleet Load Balancing',
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                              color: colorScheme.onSurface,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 6,
+                      vertical: 2,
+                    ),
+                    decoration: BoxDecoration(
+                      color: trucksToMove > 0
+                          ? colorScheme.primaryContainer
+                          : colorScheme.secondaryContainer,
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    child: Text(
+                      trucksToMove > 0 ? '$trucksToMove To Move' : 'Balanced',
+                      style: TextStyle(
+                        fontSize: 9,
+                        fontWeight: FontWeight.w800,
+                        color: trucksToMove > 0
+                            ? colorScheme.onPrimaryContainer
+                            : colorScheme.onSecondaryContainer,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                    child: Text(
+                      summary == null
+                          ? 'Computing terminal surplus & demand ratios...'
+                          : '${summary.allocations.length} transfers save ${deadheadSaved.toStringAsFixed(1)} km deadhead',
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: colorScheme.onSurfaceVariant,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton.icon(
+                  icon: const Icon(Icons.sync_alt, size: 15),
+                  label: const Text(
+                    'Open Multi-Depot Load Balancer',
+                    style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
+                  ),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: colorScheme.primary,
+                    side: BorderSide(color: colorScheme.primary),
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                  ),
+                  onPressed: () => LoadBalancerView.show(context),
                 ),
               ),
             ],

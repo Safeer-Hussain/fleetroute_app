@@ -1,7 +1,7 @@
 class AppConstants {
   static const String appName = 'FleetRoute';
   static const String appSubtitle = 'Enterprise Autonomous Fleet Platform';
-  static const String appVersion = '1.0.0+1';
+  static const String appVersion = '1.0.3+4';
 
   // Platform Channel Names
   static const String obdControlChannel = 'com.safeer.fleetroute/obd_control';

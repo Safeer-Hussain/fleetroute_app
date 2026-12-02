@@ -45,6 +45,7 @@ class AppDatabase {
         await _ensureTollTables(db);
         await _ensureColdChainTables(db);
         await _ensureFuelStationTables(db);
+        await _ensureLoadBalancerTables(db);
       },
     );
   }
@@ -450,6 +451,104 @@ class AppDatabase {
     }
   }
 
+  static const List<Map<String, dynamic>> defaultFreightDepotSeeds = [
+    {
+      'id': 'DEP-001',
+      'name': 'Thokar Main Freight Terminal',
+      'region': 'West M-2 Gateway Corridor',
+      'latitude': 31.4700,
+      'longitude': 74.2720,
+      'total_bay_capacity': 18,
+      'available_idle_trucks': 9,
+      'pending_waybills': 3,
+      'baseline_deadhead_km': 46.0,
+    },
+    {
+      'id': 'DEP-002',
+      'name': 'Sundar Industrial Cargo Hub',
+      'region': 'South Heavy Manufacturing',
+      'latitude': 31.2820,
+      'longitude': 74.1750,
+      'total_bay_capacity': 14,
+      'available_idle_trucks': 1,
+      'pending_waybills': 6,
+      'baseline_deadhead_km': 68.0,
+    },
+    {
+      'id': 'DEP-003',
+      'name': 'Shahdara N-5 Logistics Plaza',
+      'region': 'North Trunk Road Hub',
+      'latitude': 31.6220,
+      'longitude': 74.2890,
+      'total_bay_capacity': 16,
+      'available_idle_trucks': 7,
+      'pending_waybills': 2,
+      'baseline_deadhead_km': 44.0,
+    },
+    {
+      'id': 'DEP-004',
+      'name': 'Kot Lakhpat Dry Port Terminal',
+      'region': 'Central Rail & Express Hub',
+      'latitude': 31.4420,
+      'longitude': 74.3310,
+      'total_bay_capacity': 15,
+      'available_idle_trucks': 2,
+      'pending_waybills': 7,
+      'baseline_deadhead_km': 58.0,
+    },
+    {
+      'id': 'DEP-005',
+      'name': 'Eastern Ring Cold Terminal',
+      'region': 'L-20 Airport Freight Belt',
+      'latitude': 31.5150,
+      'longitude': 74.4150,
+      'total_bay_capacity': 12,
+      'available_idle_trucks': 3,
+      'pending_waybills': 3,
+      'baseline_deadhead_km': 40.0,
+    },
+  ];
+
+  Future<void> _ensureLoadBalancerTables(Database db) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS freight_depots (
+        id TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        region TEXT NOT NULL,
+        latitude REAL NOT NULL,
+        longitude REAL NOT NULL,
+        total_bay_capacity INTEGER NOT NULL,
+        available_idle_trucks INTEGER NOT NULL,
+        pending_waybills INTEGER NOT NULL,
+        baseline_deadhead_km REAL NOT NULL
+      )
+    ''');
+
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS load_balance_transfers (
+        id TEXT PRIMARY KEY,
+        source_depot_id TEXT NOT NULL,
+        target_depot_id TEXT NOT NULL,
+        trucks_moved INTEGER NOT NULL,
+        deadhead_saved_km REAL NOT NULL,
+        applied_at TEXT NOT NULL
+      )
+    ''');
+
+    final count = Sqflite.firstIntValue(
+      await db.rawQuery('SELECT COUNT(*) FROM freight_depots'),
+    );
+    if (count == null || count == 0) {
+      for (final depot in defaultFreightDepotSeeds) {
+        await db.insert(
+          'freight_depots',
+          depot,
+          conflictAlgorithm: ConflictAlgorithm.ignore,
+        );
+      }
+    }
+  }
+
   Future<void> _createDB(Database db, int version) async {
     await db.execute('''
       CREATE TABLE vehicles (
@@ -543,6 +642,7 @@ class AppDatabase {
     await _ensureTollTables(db);
     await _ensureColdChainTables(db);
     await _ensureFuelStationTables(db);
+    await _ensureLoadBalancerTables(db);
     await seedInitialData(db);
   }
 

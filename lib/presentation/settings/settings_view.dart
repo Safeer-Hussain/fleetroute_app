@@ -12,6 +12,7 @@ import '../obd_diagnostics/bloc/obd_diagnostics_bloc.dart';
 import '../obd_diagnostics/bloc/obd_diagnostics_event.dart';
 import '../theme/theme_cubit.dart';
 import '../hos/driver_hos_view.dart';
+import '../load_balancer/load_balancer_view.dart';
 
 class SettingsView extends StatefulWidget {
   const SettingsView({super.key});
@@ -138,6 +139,39 @@ class _SettingsViewState extends State<SettingsView> {
                   Navigator.of(context).push(
                     MaterialPageRoute(builder: (_) => const DriverHosView()),
                   );
+                },
+              ),
+            ),
+            const SizedBox(height: 10),
+            Container(
+              decoration: BoxDecoration(
+                color: colorScheme.surfaceContainer,
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: colorScheme.outlineVariant),
+              ),
+              child: ListTile(
+                leading: Icon(Icons.hub_outlined, color: colorScheme.primary),
+                title: Text(
+                  'Multi-Depot Fleet Load Balancer',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: colorScheme.onSurface,
+                  ),
+                ),
+                subtitle: Text(
+                  'Redistribute surplus idle trucks to high-demand terminals & minimize deadhead mileage',
+                  style: TextStyle(
+                    fontSize: 11,
+                    color: colorScheme.onSurfaceVariant,
+                  ),
+                ),
+                trailing: Icon(
+                  Icons.chevron_right,
+                  color: colorScheme.onSurfaceVariant,
+                ),
+                onTap: () {
+                  LoadBalancerView.show(context);
                 },
               ),
             ),

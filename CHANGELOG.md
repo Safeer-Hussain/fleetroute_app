@@ -5,6 +5,17 @@ All notable changes to the FleetRoute platform will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.3+4] - 2026-12-02
+
+### Added
+- **Multi-Depot Fleet Load Balancing Calculator (Sprint 5)**:
+  - SQLite persistence tables `freight_depots` and `load_balance_transfers` seeded with 5 enterprise freight terminals across West M-2 Gateway, South Sundar Industrial Hub, North N-5 Shahdara Plaza, Kot Lakhpat Dry Port, and Eastern Ring Cold Terminal.
+  - Spatial deadhead reduction optimization solver pairing oversaturated depots (surplus idle trucks) with high-demand terminals (pending waybill deficit) sorted by road-adjusted Haversine distance (`1.25x` tortuosity factor).
+  - Real-time metrics computing truck-to-waybill availability ratio per terminal, network balance score improvement (`currentBalanceScorePct` vs `projectedBalanceScorePct`), deadhead kilometer savings, and diesel fuel savings (`0.35 L/km`).
+  - Interactive `LoadBalancerView` with master-detail 800x360 landscape viewport safety, terminal filter chips (`All`, `Surplus`, `High Demand`, `Balanced`), atomic single-transfer (`Execute Transfer`) and bulk fleet rebalancing (`Rebalance Fleet`) actions, baseline reset, and interactive idle-truck / pending-waybill steppers.
+  - Navigation integration across `AdaptiveScaffold` AppBar, `RouteOptimizerView` summary card, and `SettingsView`.
+  - Automated test coverage: 12 unit tests in `test/unit/load_balancer_cubit_test.dart` and 4 widget tests in `test/widget/load_balancer_widget_test.dart`.
+
 ## [1.0.2+3] - 2026-11-21
 
 ### Added
