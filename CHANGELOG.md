@@ -5,6 +5,17 @@ All notable changes to the FleetRoute platform will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.4+5] - 2026-12-22
+
+### Added
+- **Hazardous Materials (HAZMAT) Freight Route Restrictions Engine (Sprint 6)**:
+  - Route classification tags `HAZMAT_CLASS_1` through `HAZMAT_CLASS_9` with placard codes and per-class restriction rules across residential tunnels, water reservoirs, and congested urban cores.
+  - SQLite persistence tables `hazmat_restriction_zones`, `route_hazmat_assignments`, and `hazmat_compliance_audits` seeded with 6 avoidance polygon geofences across Lahore freight corridors (Kalma Underpass Tunnel, Mall Road Tunnel, Liberty-Model Town Urban Core, Walled City-Shahdara Core, BRB-Lahore Aquifer Reservoir, and Ravi Riverbed Wellfield).
+  - Pure geometric spatial engine implementing ray-casting point-in-polygon checks, orientation-based segment intersection tests, designated highway bypass corridor selection, escalating bounding-box perimeter fallback routing, and end-to-end clean-path verification.
+  - Interactive `HazmatRestrictionsView` with custom offline avoidance-polygon & fallback-detour schematic canvas (`CustomPainter`), class selector chips, zone-type filter registry, audit history log, and two-pane 800x360 landscape viewport safety.
+  - Integrated into `AdaptiveScaffold` AppBar, `RouteOptimizerView` summary card, and `SettingsView`.
+  - Automated test coverage: 12 unit tests in `test/unit/hazmat_routing_cubit_test.dart` and 4 widget tests in `test/widget/hazmat_restrictions_widget_test.dart` (95 total tests passing).
+
 ## [1.0.3+4] - 2026-12-02
 
 ### Added

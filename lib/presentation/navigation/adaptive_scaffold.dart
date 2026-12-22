@@ -12,6 +12,7 @@ import '../settings/settings_view.dart';
 import '../hos/driver_hos_view.dart';
 import '../cold_chain/cold_chain_audit_view.dart';
 import '../load_balancer/load_balancer_view.dart';
+import '../hazmat/hazmat_restrictions_view.dart';
 
 class AdaptiveScaffold extends StatefulWidget {
   const AdaptiveScaffold({super.key});
@@ -83,6 +84,22 @@ class _AdaptiveScaffoldState extends State<AdaptiveScaffold> {
             overflow: TextOverflow.ellipsis,
           ),
           actions: [
+            IconButton(
+              icon: Icon(
+                Icons.warning_amber_outlined,
+                size: isLandscape ? 18 : 20,
+              ),
+              constraints: const BoxConstraints(minWidth: 34, minHeight: 34),
+              padding: const EdgeInsets.symmetric(horizontal: 5),
+              tooltip: 'HAZMAT Route Restrictions Engine',
+              onPressed: () {
+                HazmatRestrictionsView.show(
+                  context: context,
+                  route: HazmatRestrictionsView.defaultCorridorRoute(),
+                  stops: HazmatRestrictionsView.defaultCorridorStops(),
+                );
+              },
+            ),
             IconButton(
               icon: Icon(Icons.hub_outlined, size: isLandscape ? 18 : 20),
               constraints: const BoxConstraints(minWidth: 36, minHeight: 36),

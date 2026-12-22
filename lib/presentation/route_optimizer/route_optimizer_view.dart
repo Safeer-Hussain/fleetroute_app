@@ -13,6 +13,9 @@ import '../fuel_finder/fuel_finder_sheet.dart';
 import '../load_balancer/cubit/load_balancer_cubit.dart';
 import '../load_balancer/cubit/load_balancer_state.dart';
 import '../load_balancer/load_balancer_view.dart';
+import '../hazmat/cubit/hazmat_routing_cubit.dart';
+import '../hazmat/cubit/hazmat_routing_state.dart';
+import '../hazmat/hazmat_restrictions_view.dart';
 import 'bloc/route_optimizer_bloc.dart';
 import 'bloc/route_optimizer_event.dart';
 import 'bloc/route_optimizer_state.dart';
@@ -77,6 +80,10 @@ class _RouteOptimizerViewState extends State<RouteOptimizerView> {
             route: state.selectedRoute!,
             stops: state.stops,
           );
+          context.read<HazmatRoutingCubit>().loadAndAssess(
+            route: state.selectedRoute!,
+            stops: state.stops,
+          );
         }
       },
       builder: (context, state) {
@@ -136,6 +143,13 @@ class _RouteOptimizerViewState extends State<RouteOptimizerView> {
                               const SizedBox(height: 12),
                               _buildLoadBalancerSummaryCard(
                                 context,
+                                colorScheme,
+                              ),
+                              const SizedBox(height: 12),
+                              _buildHazmatSummaryCard(
+                                context,
+                                selected,
+                                state,
                                 colorScheme,
                               ),
                             ],
@@ -198,6 +212,13 @@ class _RouteOptimizerViewState extends State<RouteOptimizerView> {
                         ),
                         const SizedBox(height: 12),
                         _buildLoadBalancerSummaryCard(context, colorScheme),
+                        const SizedBox(height: 12),
+                        _buildHazmatSummaryCard(
+                          context,
+                          selected,
+                          state,
+                          colorScheme,
+                        ),
                         const SizedBox(height: 16),
                       ],
                       _buildStopsSequencer(context, state, colorScheme),
@@ -875,6 +896,134 @@ class _RouteOptimizerViewState extends State<RouteOptimizerView> {
                     padding: const EdgeInsets.symmetric(vertical: 8),
                   ),
                   onPressed: () => LoadBalancerView.show(context),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildHazmatSummaryCard(
+    BuildContext context,
+    RoutePlan route,
+    RouteOptimizerState state,
+    ColorScheme colorScheme,
+  ) {
+    return BlocBuilder<HazmatRoutingCubit, HazmatRoutingState>(
+      builder: (context, hazmatState) {
+        if (hazmatState.status == HazmatRoutingStatus.initial) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (context.mounted) {
+              context.read<HazmatRoutingCubit>().loadAndAssess(
+                route: route,
+                stops: state.stops,
+              );
+            }
+          });
+        }
+
+        final assessment = hazmatState.assessment;
+        final violationsCount = assessment?.violations.length ?? 0;
+
+        return Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: colorScheme.surfaceContainer,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: colorScheme.outlineVariant),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.shield_outlined,
+                          color: violationsCount > 0
+                              ? colorScheme.error
+                              : colorScheme.primary,
+                          size: 16,
+                        ),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(
+                            'HAZMAT Route Restrictions',
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                              color: colorScheme.onSurface,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 6,
+                      vertical: 2,
+                    ),
+                    decoration: BoxDecoration(
+                      color: violationsCount > 0
+                          ? colorScheme.errorContainer
+                          : colorScheme.secondaryContainer,
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    child: Text(
+                      hazmatState.selectedClass.tag,
+                      style: TextStyle(
+                        fontSize: 9,
+                        fontWeight: FontWeight.w800,
+                        color: violationsCount > 0
+                            ? colorScheme.onErrorContainer
+                            : colorScheme.onSecondaryContainer,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Text(
+                assessment == null
+                    ? 'Evaluating tunnel, reservoir, and urban core geofences...'
+                    : violationsCount == 0
+                    ? 'Direct route clears all restricted zones for ${assessment.routeTag}.'
+                    : '$violationsCount zone(s) bypassed via fallback highway (+${assessment.detourDeltaKm.toStringAsFixed(1)} km).',
+                style: TextStyle(
+                  fontSize: 11,
+                  color: colorScheme.onSurfaceVariant,
+                ),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+              const SizedBox(height: 10),
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton.icon(
+                  icon: const Icon(Icons.alt_route, size: 15),
+                  label: const Text(
+                    'Configure HAZMAT Class & Bypass Routes',
+                    style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
+                  ),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: colorScheme.primary,
+                    side: BorderSide(color: colorScheme.primary),
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                  ),
+                  onPressed: () => HazmatRestrictionsView.show(
+                    context: context,
+                    route: route,
+                    stops: state.stops,
+                  ),
                 ),
               ),
             ],

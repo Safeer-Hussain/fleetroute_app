@@ -31,10 +31,10 @@ Execute using the 6-phase autonomous sprint rule:
   - *Acceptance Criteria*: Vehicle availability vs pending waybill ratio per depot, automated deadhead mileage reduction recommendation.
   - *Test Matrix*: Deadhead mileage optimization formulas, load-balancing allocation unit tests. (Passed 12 unit tests + 4 widget tests; 79 total tests passed cleanly).
 
-- [ ] **Sprint 6: Hazardous Materials (HAZMAT) Freight Route Restrictions Engine**
+- [x] **Sprint 6: Hazardous Materials (HAZMAT) Freight Route Restrictions Engine**
   - *User Story*: As a safety compliance officer, I need HAZMAT freight routes to automatically bypass residential tunnels, water reservoirs, and congested urban cores.
   - *Acceptance Criteria*: Route classification tags (`HAZMAT_CLASS_1` through `CLASS_9`), avoidance polygon geofences, fallback highway routing.
-  - *Test Matrix*: Geofence intersection tests, tunnel bypass route assertion tests.
+  - *Test Matrix*: Geofence intersection tests, tunnel bypass route assertion tests. (Passed 12 unit tests + 4 widget tests; 95 total tests passed cleanly).
 
 - [ ] **Sprint 7: Real-Time Fleet Geofence ETA & Customer Notification Dispatcher**
   - *User Story*: As a cargo consignee, I want automatic SMS/Webhook notifications triggered when the delivery truck is 15 minutes away or breaches the 3km terminal geofence.

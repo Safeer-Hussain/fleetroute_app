@@ -46,6 +46,7 @@ class AppDatabase {
         await _ensureColdChainTables(db);
         await _ensureFuelStationTables(db);
         await _ensureLoadBalancerTables(db);
+        await _ensureHazmatTables(db);
       },
     );
   }
@@ -549,6 +550,210 @@ class AppDatabase {
     }
   }
 
+  static List<Map<String, dynamic>> defaultHazmatZoneSeeds() => [
+    {
+      'id': 'HZ-TUN-01',
+      'name': 'Kalma Underpass & Canal Residential Tunnel',
+      'zone_type': 'RESIDENTIAL_TUNNEL',
+      'description': 'Enclosed multi-lane underpass beneath high-density residential corridor; zero blast ventilation margin.',
+      'polygon_json': jsonEncode([
+        {'lat': 31.4860, 'lng': 74.3000},
+        {'lat': 31.4990, 'lng': 74.3000},
+        {'lat': 31.4990, 'lng': 74.3180},
+        {'lat': 31.4860, 'lng': 74.3180},
+      ]),
+      'restricted_classes_json': jsonEncode([
+        'HAZMAT_CLASS_1',
+        'HAZMAT_CLASS_2',
+        'HAZMAT_CLASS_3',
+        'HAZMAT_CLASS_4',
+        'HAZMAT_CLASS_5',
+        'HAZMAT_CLASS_7',
+      ]),
+      'bypass_corridor_name': 'Outer Canal North Highway Bypass',
+      'bypass_waypoints_json': jsonEncode([
+        {'lat': 31.5250, 'lng': 74.2700},
+        {'lat': 31.5310, 'lng': 74.3360},
+      ]),
+    },
+    {
+      'id': 'HZ-URB-01',
+      'name': 'Liberty-Model Town Congested Urban Core',
+      'zone_type': 'CONGESTED_URBAN_CORE',
+      'description': 'Peak commercial pedestrian core restricted for explosive, flammable, toxic, and radioactive freight.',
+      'polygon_json': jsonEncode([
+        {'lat': 31.4700, 'lng': 74.3280},
+        {'lat': 31.4880, 'lng': 74.3280},
+        {'lat': 31.4880, 'lng': 74.3490},
+        {'lat': 31.4700, 'lng': 74.3490},
+      ]),
+      'restricted_classes_json': jsonEncode([
+        'HAZMAT_CLASS_1',
+        'HAZMAT_CLASS_2',
+        'HAZMAT_CLASS_3',
+        'HAZMAT_CLASS_5',
+        'HAZMAT_CLASS_6',
+        'HAZMAT_CLASS_7',
+      ]),
+      'bypass_corridor_name': 'L-20 Eastern Ring Road Freight Bypass',
+      'bypass_waypoints_json': jsonEncode([
+        {'lat': 31.5120, 'lng': 74.3750},
+        {'lat': 31.4460, 'lng': 74.3720},
+      ]),
+    },
+    {
+      'id': 'HZ-RES-01',
+      'name': 'BRB-Lahore Aquifer & Water Reservoir Zone',
+      'zone_type': 'WATER_RESERVOIR',
+      'description': 'Protected municipal drinking water watershed; strict containment exclusion for liquid, toxic, and corrosive loads.',
+      'polygon_json': jsonEncode([
+        {'lat': 31.3500, 'lng': 74.2380},
+        {'lat': 31.3750, 'lng': 74.2380},
+        {'lat': 31.3750, 'lng': 74.2680},
+        {'lat': 31.3500, 'lng': 74.2680},
+      ]),
+      'restricted_classes_json': jsonEncode([
+        'HAZMAT_CLASS_1',
+        'HAZMAT_CLASS_3',
+        'HAZMAT_CLASS_5',
+        'HAZMAT_CLASS_6',
+        'HAZMAT_CLASS_7',
+        'HAZMAT_CLASS_8',
+        'HAZMAT_CLASS_9',
+      ]),
+      'bypass_corridor_name': 'Southern Ring Road Watershed Bypass',
+      'bypass_waypoints_json': jsonEncode([
+        {'lat': 31.4200, 'lng': 74.2100},
+        {'lat': 31.3450, 'lng': 74.1700},
+      ]),
+    },
+    {
+      'id': 'HZ-TUN-02',
+      'name': 'Mall Road Heritage & Underpass Tunnel',
+      'zone_type': 'RESIDENTIAL_TUNNEL',
+      'description': 'Sub-surface civic tunnel with heritage structures above; restricted for volatile and pressurized tankers.',
+      'polygon_json': jsonEncode([
+        {'lat': 31.5560, 'lng': 74.3200},
+        {'lat': 31.5720, 'lng': 74.3200},
+        {'lat': 31.5720, 'lng': 74.3450},
+        {'lat': 31.5560, 'lng': 74.3450},
+      ]),
+      'restricted_classes_json': jsonEncode([
+        'HAZMAT_CLASS_1',
+        'HAZMAT_CLASS_2',
+        'HAZMAT_CLASS_3',
+        'HAZMAT_CLASS_4',
+        'HAZMAT_CLASS_5',
+        'HAZMAT_CLASS_7',
+      ]),
+      'bypass_corridor_name': 'Jail-Canal South Perimeter Detour',
+      'bypass_waypoints_json': jsonEncode([
+        {'lat': 31.5450, 'lng': 74.3100},
+        {'lat': 31.5450, 'lng': 74.3550},
+      ]),
+    },
+    {
+      'id': 'HZ-URB-02',
+      'name': 'Walled City & Shahdara Dense Urban Core',
+      'zone_type': 'CONGESTED_URBAN_CORE',
+      'description': 'Historic high-density urban core prohibiting heavy hazardous cargo transit during all operational hours.',
+      'polygon_json': jsonEncode([
+        {'lat': 31.5780, 'lng': 74.2980},
+        {'lat': 31.6020, 'lng': 74.2980},
+        {'lat': 31.6020, 'lng': 74.3300},
+        {'lat': 31.5780, 'lng': 74.3300},
+      ]),
+      'restricted_classes_json': jsonEncode([
+        'HAZMAT_CLASS_1',
+        'HAZMAT_CLASS_2',
+        'HAZMAT_CLASS_3',
+        'HAZMAT_CLASS_5',
+        'HAZMAT_CLASS_6',
+        'HAZMAT_CLASS_7',
+      ]),
+      'bypass_corridor_name': 'M-2/N-5 Ravi Freight Connector',
+      'bypass_waypoints_json': jsonEncode([
+        {'lat': 31.5750, 'lng': 74.2850},
+        {'lat': 31.6220, 'lng': 74.2890},
+      ]),
+    },
+    {
+      'id': 'HZ-RES-02',
+      'name': 'Ravi Riverbed Municipal Wellfield Reservoir',
+      'zone_type': 'WATER_RESERVOIR',
+      'description': 'Primary river extraction basin and aquifer recharge zone protected against hazardous chemical spills.',
+      'polygon_json': jsonEncode([
+        {'lat': 31.5950, 'lng': 74.2500},
+        {'lat': 31.6150, 'lng': 74.2500},
+        {'lat': 31.6150, 'lng': 74.2750},
+        {'lat': 31.5950, 'lng': 74.2750},
+      ]),
+      'restricted_classes_json': jsonEncode([
+        'HAZMAT_CLASS_1',
+        'HAZMAT_CLASS_3',
+        'HAZMAT_CLASS_5',
+        'HAZMAT_CLASS_6',
+        'HAZMAT_CLASS_7',
+        'HAZMAT_CLASS_8',
+        'HAZMAT_CLASS_9',
+      ]),
+      'bypass_corridor_name': 'M-2 Western Outer Highway Bypass',
+      'bypass_waypoints_json': jsonEncode([
+        {'lat': 31.5880, 'lng': 74.2360},
+        {'lat': 31.6250, 'lng': 74.2420},
+      ]),
+    },
+  ];
+
+  Future<void> _ensureHazmatTables(Database db) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS hazmat_restriction_zones (
+        id TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        zone_type TEXT NOT NULL,
+        description TEXT NOT NULL,
+        polygon_json TEXT NOT NULL,
+        restricted_classes_json TEXT NOT NULL,
+        bypass_corridor_name TEXT NOT NULL,
+        bypass_waypoints_json TEXT NOT NULL
+      )
+    ''');
+
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS route_hazmat_assignments (
+        route_id TEXT PRIMARY KEY,
+        hazmat_class TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      )
+    ''');
+
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS hazmat_compliance_audits (
+        id TEXT PRIMARY KEY,
+        route_id TEXT NOT NULL,
+        hazmat_class TEXT NOT NULL,
+        violations_count INTEGER NOT NULL,
+        detour_delta_km REAL NOT NULL,
+        fallback_verified INTEGER NOT NULL,
+        bypass_summary TEXT NOT NULL,
+        assessed_at TEXT NOT NULL
+      )
+    ''');
+
+    final count = Sqflite.firstIntValue(
+      await db.rawQuery('SELECT COUNT(*) FROM hazmat_restriction_zones'),
+    );
+    if (count == null || count == 0) {
+      for (final zone in defaultHazmatZoneSeeds()) {
+        await db.insert(
+          'hazmat_restriction_zones',
+          zone,
+          conflictAlgorithm: ConflictAlgorithm.ignore,
+        );
+      }
+    }
+  }
+
   Future<void> _createDB(Database db, int version) async {
     await db.execute('''
       CREATE TABLE vehicles (
@@ -643,6 +848,7 @@ class AppDatabase {
     await _ensureColdChainTables(db);
     await _ensureFuelStationTables(db);
     await _ensureLoadBalancerTables(db);
+    await _ensureHazmatTables(db);
     await seedInitialData(db);
   }
 
